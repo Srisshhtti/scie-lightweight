@@ -1,0 +1,175 @@
+| split | generator | candidate_recall | covered | gold_spans | candidates |
+|---|---|---|---|---|---|
+| dev | noun_chunks+windows | 0.962 | 780 | 811 | 30559 |
+| dev | windows_only | 0.962 | 780 | 811 | 30559 |
+| test | noun_chunks+windows | 0.974 | 1641 | 1685 | 63649 |
+| test | windows_only | 0.974 | 1641 | 1685 | 63649 |
+
+== NER A_tfidf_lr
+  A_tfidf_lr [dev]: P=0.609 R=0.448 F1=0.516 macroF1=0.488
+   Generic              P=0.709 R=0.680 F1=0.694 (gold=147)
+   Material             P=0.526 R=0.282 F1=0.367 (gold=71)
+   Method               P=0.669 R=0.505 F1=0.575 (gold=216)
+   Metric               P=0.667 R=0.368 F1=0.475 (gold=38)
+   OtherScientificTerm  P=0.494 R=0.396 F1=0.440 (gold=212)
+   Task                 P=0.571 R=0.283 F1=0.379 (gold=127)
+  A_tfidf_lr [test]: P=0.561 R=0.418 F1=0.479 macroF1=0.471
+   Generic              P=0.581 R=0.701 F1=0.635 (gold=241)
+   Material             P=0.542 R=0.367 F1=0.438 (gold=158)
+   Method               P=0.659 R=0.405 F1=0.501 (gold=430)
+   Metric               P=0.622 R=0.324 F1=0.426 (gold=71)
+   OtherScientificTerm  P=0.485 R=0.381 F1=0.427 (gold=522)
+   Task                 P=0.558 R=0.312 F1=0.400 (gold=263)
+
+== NER B_tfidf_svm
+  B_tfidf_svm [dev]: P=0.523 R=0.481 F1=0.501 macroF1=0.491
+   Generic              P=0.623 R=0.707 F1=0.662 (gold=147)
+   Material             P=0.469 R=0.324 F1=0.383 (gold=71)
+   Method               P=0.609 R=0.542 F1=0.574 (gold=216)
+   Metric               P=0.654 R=0.447 F1=0.531 (gold=38)
+   OtherScientificTerm  P=0.385 R=0.401 F1=0.393 (gold=212)
+   Task                 P=0.489 R=0.346 F1=0.406 (gold=127)
+  B_tfidf_svm [test]: P=0.507 R=0.456 F1=0.480 macroF1=0.481
+   Generic              P=0.536 R=0.739 F1=0.621 (gold=241)
+   Material             P=0.493 R=0.430 F1=0.459 (gold=158)
+   Method               P=0.602 R=0.426 F1=0.499 (gold=430)
+   Metric               P=0.549 R=0.394 F1=0.459 (gold=71)
+   OtherScientificTerm  P=0.434 R=0.410 F1=0.422 (gold=522)
+   Task                 P=0.492 R=0.373 F1=0.424 (gold=263)
+
+== NER C_crf
+  C_crf [dev]: P=0.561 R=0.477 F1=0.516 macroF1=0.497
+   Generic              P=0.800 R=0.653 F1=0.719 (gold=147)
+   Material             P=0.490 R=0.338 F1=0.400 (gold=71)
+   Method               P=0.642 R=0.597 F1=0.619 (gold=216)
+   Metric               P=0.583 R=0.368 F1=0.452 (gold=38)
+   OtherScientificTerm  P=0.398 R=0.349 F1=0.372 (gold=212)
+   Task                 P=0.455 R=0.394 F1=0.422 (gold=127)
+  C_crf [test]: P=0.541 R=0.443 F1=0.487 macroF1=0.493
+   Generic              P=0.649 R=0.560 F1=0.601 (gold=241)
+   Material             P=0.564 R=0.418 F1=0.480 (gold=158)
+   Method               P=0.599 R=0.519 F1=0.556 (gold=430)
+   Metric               P=0.609 R=0.394 F1=0.479 (gold=71)
+   OtherScientificTerm  P=0.456 R=0.349 F1=0.395 (gold=522)
+   Task                 P=0.471 R=0.430 F1=0.449 (gold=263)
+
+== NER D_emb_lr
+  D_emb_lr training diagnostics: class_counts={'NOT-ENTITY': 55980, 'Generic': 950, 'OtherScientificTerm': 1536, 'Method': 1445, 'Task': 894, 'Material': 542, 'Metric': 231}, negative_candidates_available=55980, negatives_kept=55980
+  D_emb_lr dev prediction diagnostics: {'candidates': 30559, 'argmax_class_counts': {'Generic': 2952, 'NOT-ENTITY': 14508, 'OtherScientificTerm': 3501, 'Task': 2193, 'Material': 2291, 'Method': 2989, 'Metric': 2125}, 'decoded_entities': 2352, 'mean_not_entity_probability': 0.3801479637622833, 'mean_max_entity_probability': 0.37774795293807983}
+  D_emb_lr test prediction diagnostics: {'candidates': 63649, 'argmax_class_counts': {'Material': 4852, 'NOT-ENTITY': 28958, 'Task': 5694, 'Generic': 5539, 'Method': 5783, 'OtherScientificTerm': 9130, 'Metric': 3693}, 'decoded_entities': 4880, 'mean_not_entity_probability': 0.37082919478416443, 'mean_max_entity_probability': 0.38810616731643677}
+  D_emb_lr [dev]: P=0.065 R=0.189 F1=0.097 macroF1=0.086
+   Generic              P=0.102 R=0.463 F1=0.167 (gold=147)
+   Material             P=0.021 R=0.099 F1=0.034 (gold=71)
+   Method               P=0.088 R=0.120 F1=0.101 (gold=216)
+   Metric               P=0.030 R=0.211 F1=0.052 (gold=38)
+   OtherScientificTerm  P=0.054 R=0.132 F1=0.077 (gold=212)
+   Task                 P=0.061 R=0.126 F1=0.082 (gold=127)
+  D_emb_lr [test]: P=0.057 R=0.165 F1=0.085 macroF1=0.078
+   Generic              P=0.078 R=0.407 F1=0.131 (gold=241)
+   Material             P=0.035 R=0.152 F1=0.056 (gold=158)
+   Method               P=0.059 R=0.086 F1=0.070 (gold=430)
+   Metric               P=0.028 R=0.183 F1=0.049 (gold=71)
+   OtherScientificTerm  P=0.058 R=0.134 F1=0.081 (gold=522)
+   Task                 P=0.056 R=0.137 F1=0.080 (gold=263)
+
+== RE RE_tfidf_lr
+  RE_tfidf_lr [gold_entities][dev]: P=0.316 R=0.613 F1=0.417 macroF1=0.372
+   COMPARE              P=0.221 R=0.586 F1=0.321 (gold=29)
+   CONJUNCTION          P=0.387 R=0.814 F1=0.525 (gold=59)
+   EVALUATE-FOR         P=0.310 R=0.540 F1=0.394 (gold=50)
+   FEATURE-OF           P=0.242 R=0.469 F1=0.319 (gold=32)
+   HYPONYM-OF           P=0.393 R=0.500 F1=0.440 (gold=44)
+   PART-OF              P=0.143 R=0.185 F1=0.161 (gold=27)
+   USED-FOR             P=0.327 R=0.678 F1=0.441 (gold=214)
+  RE_tfidf_lr [gold_entities][test]: P=0.340 R=0.630 F1=0.442 macroF1=0.411
+   COMPARE              P=0.276 R=0.632 F1=0.384 (gold=38)
+   CONJUNCTION          P=0.381 R=0.829 F1=0.522 (gold=123)
+   EVALUATE-FOR         P=0.320 R=0.692 F1=0.438 (gold=91)
+   FEATURE-OF           P=0.219 R=0.576 F1=0.318 (gold=59)
+   HYPONYM-OF           P=0.347 R=0.761 F1=0.477 (gold=67)
+   PART-OF              P=0.247 R=0.333 F1=0.284 (gold=63)
+   USED-FOR             P=0.368 R=0.598 F1=0.455 (gold=533)
+  RE_tfidf_lr [predicted_entities(A_tfidf_lr)][dev]: P=0.157 R=0.163 F1=0.160 macroF1=0.139
+   COMPARE              P=0.094 R=0.207 F1=0.129 (gold=29)
+   CONJUNCTION          P=0.231 R=0.203 F1=0.216 (gold=59)
+   EVALUATE-FOR         P=0.214 R=0.180 F1=0.196 (gold=50)
+   FEATURE-OF           P=0.048 R=0.031 F1=0.038 (gold=32)
+   HYPONYM-OF           P=0.235 R=0.091 F1=0.131 (gold=44)
+   PART-OF              P=0.143 R=0.074 F1=0.098 (gold=27)
+   USED-FOR             P=0.154 R=0.187 F1=0.169 (gold=214)
+  RE_tfidf_lr [predicted_entities(A_tfidf_lr)][test]: P=0.140 R=0.143 F1=0.141 macroF1=0.138
+   COMPARE              P=0.096 R=0.184 F1=0.126 (gold=38)
+   CONJUNCTION          P=0.231 R=0.203 F1=0.216 (gold=123)
+   EVALUATE-FOR         P=0.121 R=0.154 F1=0.135 (gold=91)
+   FEATURE-OF           P=0.113 R=0.119 F1=0.116 (gold=59)
+   HYPONYM-OF           P=0.175 R=0.164 F1=0.169 (gold=67)
+   PART-OF              P=0.074 R=0.063 F1=0.068 (gold=63)
+   USED-FOR             P=0.138 R=0.133 F1=0.135 (gold=533)
+
+== RE RE_tfidf_svm
+  RE_tfidf_svm [gold_entities][dev]: P=0.438 R=0.457 F1=0.447 macroF1=0.391
+   COMPARE              P=0.520 R=0.448 F1=0.481 (gold=29)
+   CONJUNCTION          P=0.568 R=0.712 F1=0.632 (gold=59)
+   EVALUATE-FOR         P=0.349 R=0.300 F1=0.323 (gold=50)
+   FEATURE-OF           P=0.318 R=0.219 F1=0.259 (gold=32)
+   HYPONYM-OF           P=0.600 R=0.341 F1=0.435 (gold=44)
+   PART-OF              P=0.176 R=0.111 F1=0.136 (gold=27)
+   USED-FOR             P=0.420 R=0.528 F1=0.468 (gold=214)
+  RE_tfidf_svm [gold_entities][test]: P=0.485 R=0.463 F1=0.474 macroF1=0.452
+   COMPARE              P=0.452 R=0.368 F1=0.406 (gold=38)
+   CONJUNCTION          P=0.601 R=0.675 F1=0.636 (gold=123)
+   EVALUATE-FOR         P=0.494 R=0.484 F1=0.489 (gold=91)
+   FEATURE-OF           P=0.311 R=0.322 F1=0.317 (gold=59)
+   HYPONYM-OF           P=0.594 R=0.612 F1=0.603 (gold=67)
+   PART-OF              P=0.325 R=0.206 F1=0.252 (gold=63)
+   USED-FOR             P=0.473 R=0.445 F1=0.458 (gold=533)
+  RE_tfidf_svm [predicted_entities(A_tfidf_lr)][dev]: P=0.244 R=0.134 F1=0.173 macroF1=0.134
+   COMPARE              P=0.278 R=0.172 F1=0.213 (gold=29)
+   CONJUNCTION          P=0.314 R=0.186 F1=0.234 (gold=59)
+   EVALUATE-FOR         P=0.263 R=0.100 F1=0.145 (gold=50)
+   FEATURE-OF           P=0.000 R=0.000 F1=0.000 (gold=32)
+   HYPONYM-OF           P=0.400 R=0.091 F1=0.148 (gold=44)
+   PART-OF              P=0.000 R=0.000 F1=0.000 (gold=27)
+   USED-FOR             P=0.234 R=0.168 F1=0.196 (gold=214)
+  RE_tfidf_svm [predicted_entities(A_tfidf_lr)][test]: P=0.204 R=0.103 F1=0.137 macroF1=0.142
+   COMPARE              P=0.190 R=0.105 F1=0.136 (gold=38)
+   CONJUNCTION          P=0.306 R=0.154 F1=0.205 (gold=123)
+   EVALUATE-FOR         P=0.177 R=0.121 F1=0.144 (gold=91)
+   FEATURE-OF           P=0.185 R=0.085 F1=0.116 (gold=59)
+   HYPONYM-OF           P=0.323 R=0.149 F1=0.204 (gold=67)
+   PART-OF              P=0.150 R=0.048 F1=0.072 (gold=63)
+   USED-FOR             P=0.179 R=0.090 F1=0.120 (gold=533)
+
+== RE RE_emb_lr
+  RE_emb_lr [gold_entities][dev]: P=0.066 R=0.336 F1=0.110 macroF1=0.096
+   COMPARE              P=0.051 R=0.241 F1=0.084 (gold=29)
+   CONJUNCTION          P=0.029 R=0.203 F1=0.051 (gold=59)
+   EVALUATE-FOR         P=0.087 R=0.560 F1=0.151 (gold=50)
+   FEATURE-OF           P=0.031 R=0.406 F1=0.057 (gold=32)
+   HYPONYM-OF           P=0.030 R=0.182 F1=0.052 (gold=44)
+   PART-OF              P=0.036 R=0.370 F1=0.066 (gold=27)
+   USED-FOR             P=0.151 R=0.350 F1=0.211 (gold=214)
+  RE_emb_lr [gold_entities][test]: P=0.068 R=0.319 F1=0.113 macroF1=0.098
+   COMPARE              P=0.042 R=0.316 F1=0.074 (gold=38)
+   CONJUNCTION          P=0.070 R=0.374 F1=0.118 (gold=123)
+   EVALUATE-FOR         P=0.103 R=0.571 F1=0.174 (gold=91)
+   FEATURE-OF           P=0.026 R=0.339 F1=0.049 (gold=59)
+   HYPONYM-OF           P=0.031 R=0.269 F1=0.055 (gold=67)
+   PART-OF              P=0.021 R=0.206 F1=0.038 (gold=63)
+   USED-FOR             P=0.131 R=0.281 F1=0.179 (gold=533)
+  RE_emb_lr [predicted_entities(A_tfidf_lr)][dev]: P=0.037 R=0.095 F1=0.053 macroF1=0.041
+   COMPARE              P=0.034 R=0.069 F1=0.045 (gold=29)
+   CONJUNCTION          P=0.018 R=0.051 F1=0.027 (gold=59)
+   EVALUATE-FOR         P=0.054 R=0.200 F1=0.085 (gold=50)
+   FEATURE-OF           P=0.000 R=0.000 F1=0.000 (gold=32)
+   HYPONYM-OF           P=0.000 R=0.000 F1=0.000 (gold=44)
+   PART-OF              P=0.026 R=0.148 F1=0.044 (gold=27)
+   USED-FOR             P=0.070 R=0.112 F1=0.086 (gold=214)
+  RE_emb_lr [predicted_entities(A_tfidf_lr)][test]: P=0.031 R=0.077 F1=0.044 macroF1=0.036
+   COMPARE              P=0.011 R=0.053 F1=0.018 (gold=38)
+   CONJUNCTION          P=0.032 R=0.098 F1=0.048 (gold=123)
+   EVALUATE-FOR         P=0.041 R=0.110 F1=0.060 (gold=91)
+   FEATURE-OF           P=0.016 R=0.102 F1=0.027 (gold=59)
+   HYPONYM-OF           P=0.011 R=0.060 F1=0.018 (gold=67)
+   PART-OF              P=0.008 R=0.032 F1=0.012 (gold=63)
+   USED-FOR             P=0.061 R=0.073 F1=0.067 (gold=533)

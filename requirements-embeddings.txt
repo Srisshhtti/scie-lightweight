@@ -1,0 +1,7 @@
+# OPTIONAL - only for NER model D and RE_emb_lr (all-MiniLM-L6-v2 embeddings).
+# NOT installed or tested in the build environment: the model host (huggingface.co)
+# was unreachable there, so D is marked BLOCKED. Versions are therefore not pinned.
+# Install on your machine with:  pip install -r requirements-embeddings.txt
+# (on macOS/Apple silicon the default PyPI torch wheel is CPU/MPS and works).
+torch
+sentence-transformers

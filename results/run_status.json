@@ -1,0 +1,16 @@
+{
+  "started": "2026-10-27T15:02:22+00:00",
+  "data_dir": "C:\\Users\\Hasdeep Singh\\OneDrive\\Desktop\\sciie-lightweight\\data\\scierc",
+  "synthetic_fixture": false,
+  "python": "3.14.2",
+  "machine": "Windows-11-10.0.26200-SP0",
+  "seed": 42,
+  "stages": {
+    "ner": "OK",
+    "re": "OK",
+    "benchmark": "OK"
+  },
+  "best_ner_by_dev_F1": "A_tfidf_lr",
+  "best_re_by_dev_end_to_end_F1": "RE_tfidf_svm",
+  "process_peak_rss_mb_whole_run": "unavailable on this platform"
+}

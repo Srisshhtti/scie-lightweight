@@ -1,0 +1,8 @@
+{
+  "ner": "A_tfidf_lr",
+  "re": "RE_tfidf_svm",
+  "selected_on": "dev",
+  "trained_on": "C:\\Users\\Hasdeep Singh\\OneDrive\\Desktop\\sciie-lightweight\\data\\scierc",
+  "synthetic_fixture": false,
+  "created": "2026-10-27T15:02:22+00:00"
+}

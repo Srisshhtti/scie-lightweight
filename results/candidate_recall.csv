@@ -1,0 +1,5 @@
+split,generator,candidate_recall,gold_spans,covered,candidates
+dev,noun_chunks+windows,0.9617755856966708,811,780,30559
+dev,windows_only,0.9617755856966708,811,780,30559
+test,noun_chunks+windows,0.9738872403560831,1685,1641,63649
+test,windows_only,0.9738872403560831,1685,1641,63649

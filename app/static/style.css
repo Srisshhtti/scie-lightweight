@@ -1,0 +1,22 @@
+body { background: #f7f7f9; }
+
+.highlighted { line-height: 2.1; white-space: pre-wrap; font-size: 1.02rem; }
+
+.ent {
+  display: inline-block;
+  padding: 0 .35em;
+  margin: 0 .1em;
+  border-radius: .3em;
+  border-bottom: 2px solid transparent;
+  line-height: 1.6;
+}
+mark.ent { cursor: help; }
+
+.legend .ent { font-size: .8rem; margin-right: .4rem; }
+
+.ent-Task                { background: #dbeafe; border-color: #2563eb; }
+.ent-Method              { background: #dcfce7; border-color: #16a34a; }
+.ent-Metric              { background: #fef3c7; border-color: #d97706; }
+.ent-Material            { background: #fce7f3; border-color: #db2777; }
+.ent-OtherScientificTerm { background: #ede9fe; border-color: #7c3aed; }
+.ent-Generic             { background: #e5e7eb; border-color: #6b7280; }

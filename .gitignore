@@ -1,0 +1,33 @@
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Model embedding cache
+models/cache/
+
+# Full SciERC dataset - check redistribution terms first
+data/scierc/*.json
+
+# Temporary files
+*.log
+.ipynb_checkpoints/
