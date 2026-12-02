@@ -126,7 +126,7 @@ Errors: 400 bad input, 413 text > 5000 chars / body > 64 KB, 503 models not trai
 
 ---
 
-## 5. Results (real)
+## 5. Results 
 
 **BLOCKED — SciERC was not available in the build environment.** No numbers are
 filled in, by design. After running `python -m src.benchmark` on your machine,
@@ -187,26 +187,8 @@ They check that the code runs, not how well it works.
 
 ---
 
-## 8. Limitations
 
-- **No SciERC results yet** (see above).
-- Candidate spans are capped at 6-token windows plus spaCy noun chunks (≤15 tokens);
-  longer gold entities cannot be found. Candidate recall quantifies this.
-- Training keeps all gold spans but only 10 NOT-ENTITY candidates per gold span
-  (seeded) to keep CPU training fast; this shifts the classifier's prior.
-- Greedy decoding forbids overlapping predictions, so nested SciERC entities can't
-  all be predicted by A/B/D.
-- CRF (C) uses flat BIO tags: overlapping/nested gold entities are dropped from its
-  training labels (count in `train_log.txt`, field `nested_or_overlapping_dropped`).
-- RE only considers pairs inside one sentence (SciERC relations are intra-sentence),
-  caps at 40 entities per sentence, and ignores coreference.
-- No hyperparameter tuning (defaults, C = 1.0). Tuning, if added, must use dev.
-- LinearSVC "confidence" is a softmax over margins, not a calibrated probability.
-- The demo uses spaCy tokenisation (hyphenated words re-joined); SciERC uses a
-  different tokeniser, so demo output can differ slightly from benchmark behaviour.
-- Peak RAM per model is not measured (only whole-run process peak).
-
-## 9. Troubleshooting
+## 8. Troubleshooting
 
 | Problem | Fix |
 |---|---|
@@ -220,31 +202,4 @@ They check that the code runs, not how well it works.
 | D is BLOCKED on your machine | `pip install -r requirements-embeddings.txt` and allow the ~90 MB model download |
 | `ConvergenceWarning` from LinearSVC | harmless for a prototype; noted in log |
 
-## 10. Viva questions
 
-1. **Why classify candidate spans instead of tagging tokens for A/B/D?**
-   Span classification can score any span, including ones that overlap, and features
-   can use the whole span (char n-grams, length, noun-chunk flag). The cost is that
-   recall is capped by the candidate generator, which is why candidate recall is
-   reported separately from model recall.
-
-2. **Why is there a NOT-ENTITY / NONE class, and why subsample or weight it?**
-   Most candidate spans and entity pairs are not entities/relations. Without an
-   explicit negative class the model would have to label everything. Because
-   negatives dominate, NER subsamples them (10 per gold span) and RE uses
-   `class_weight="balanced"` so minority relations aren't ignored.
-
-3. **What is the difference between the gold-entity and predicted-entity RE scores?**
-   Gold-entity RE assumes perfect NER, so it measures only the relation classifier.
-   Predicted-entity RE uses the best NER's output, so NER errors propagate; only this
-   one describes the end-to-end system.
-
-4. **Why choose models on dev and not on test?**
-   Choosing on test leaks test information into the model choice, so the reported
-   test score becomes optimistic. Dev is for decisions; test is for the final report.
-
-5. **What does exact-match micro F1 mean and why does it penalise near misses?**
-   Every predicted entity is a TP only if its start, end and type all equal a gold
-   entity; counts are pooled across all types, then P = TP/pred, R = TP/gold,
-   F1 = 2PR/(P+R). Predicting "parser" when gold is "graph-based parser" counts as
-   one false positive and one false negative.
